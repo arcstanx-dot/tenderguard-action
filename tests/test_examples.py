@@ -13,7 +13,9 @@ def test_self_hosted_example_keeps_report_off_artifacts():
     )
     job = workflow["jobs"]["check"]
     steps = job["steps"]
-    checkout = next(s for s in steps if s["uses"].startswith("actions/checkout@"))
+    checkout = next(
+        s for s in steps if s["uses"].startswith("actions/checkout@")
+    )
     tenderguard = next(s for s in steps if "tenderguard-action@" in s["uses"])
 
     assert job["runs-on"] == ["self-hosted", "linux"]
